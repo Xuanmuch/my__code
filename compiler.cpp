@@ -82,7 +82,7 @@ signed main(signed argc, char* argv[])
 	if (argc != 2)
 	{
 		cout << "arg error!!";
-		return 0;
+		return 1;
 	}
 	string s(argv[1]);
 	ifstream ifs;
@@ -101,7 +101,7 @@ signed main(signed argc, char* argv[])
 	if (!ifs.is_open())
 	{
 		cerr << "We can\'t find " << s << ", so the compiler end. code: 1";
-		return -1;
+		return 1;
 	}
 	while(ifs.getline(c, 10000))
 	{
@@ -121,6 +121,18 @@ signed main(signed argc, char* argv[])
 			mp[nm] = 1;
 			cout << "num " << nm << " end" << endl;
 		}
+		else if (cmp(word, "fin"))
+		{
+			char name[10010];
+			trim(3, strlen(c)-1, c, name);
+			cout << "fin " << name << " end" << endl;
+		}
+		else if (cmp(word, "fout"))
+		{
+			char name[10010];
+			trim(4, strlen(c)-1, c, name);
+			cout << "fout " << name << " end" << endl;
+		}
 		else if (cmp(word, "output"))
 		{
 			char name[10010];
@@ -137,7 +149,7 @@ signed main(signed argc, char* argv[])
 				else
 				{
 					cerr << "line " << l << ": We find one compile error, so the compiler end. code:2\n";
-					return -1;
+					return 1;
 				}
 			}
 			else if (type == 's')
@@ -154,7 +166,7 @@ signed main(signed argc, char* argv[])
 			else
 			{
 				cerr << "line " << l << ": We find one compile error, so the compiler end. code:3\n";
-				return -1;
+				return 1;
 			}
 		}
 		else if (cmp(word, "input"))
@@ -169,7 +181,7 @@ signed main(signed argc, char* argv[])
 			else
 			{
 				cerr << "line " << l << ": We find one compile error, so the compiler end. code:4\n";
-				return -1;
+				return 1;
 			}
 		}
 		else
@@ -181,182 +193,11 @@ signed main(signed argc, char* argv[])
 				trim(strchr(c, '=')-c+1, strlen(c)-1, c, exp);
 				string e(exp);
 				cout << "exp " << nm << " " << e << " end" << endl;
-				{
-//				string s;
-//				stack<int> st;
-//				strcat(exp, " ");
-//				for (int i = 0; i < strlen(exp); i++)
-//				{
-//					char c = exp[i];
-//					if (c == ' ')
-//					{
-//						if (s == "")
-//						{
-//							continue;
-//						}
-//						clog << "		We find a subject: " << s << ", ";
-//						if (s == "+")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(a + b);
-//							clog << "We push " << a << " + " << b << "." << endl;
-//						}
-//						else if (s == "-")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(a - b);
-//							clog << "We push " << a << " - " << b << "." << endl;
-//						}
-//						else if (s == "*")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(a * b);
-//							clog << "We push " << a << " * " << b << "." << endl;
-//						}
-//						else if (s == "/")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(a / b);
-//							clog << "We push " << a << " / " << b << "." << endl;
-//						}
-//						else if (s == "%")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(a % b);
-//							clog << "We push " << a << " % " << b << "." << endl;
-//						}
-//						else if (s == "^")
-//						{
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							int a, b = st.top();
-//							st.pop();
-//							if (s.empty())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.1\n";
-//								return -1;
-//							}
-//							a = st.top();
-//							st.pop();
-//							st.push(pow(a, b));
-//							clog << "We push " << a << " ^ " << b << "." << endl;
-//						}
-//						else if ('0' <= s[0] && s[0] <= '9')
-//						{
-//							size_t pos;
-//							int num = stoll(s, &pos);
-//							if (pos != s.size())
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.2\n";
-//								return -1;
-//							}
-//							st.push(num);
-//							clog << "We push " << num << "." << endl;
-//						}
-//						else
-//						{
-//							if (iskey(s))
-//							{
-//								st.push(mp[s]);
-//								clog << "Its value is " << mp[s] << ", we push it." << endl;
-//							}
-//							else
-//							{
-//								clog << "We find one compile error, so the compiler end. code:6.3\n";
-//								return -1;
-//							}
-//						}
-//						s = "";
-//					}
-//					else
-//					{
-//						s.push_back(c);
-//					}
-//				}
-//				if (st.size() != 1)
-//				{
-//					clog << "We find one compile error, so the compiler end. code:6.4\n";
-//					return -1;
-//				}
-//				else
-//				{
-//					mp[nm] = st.top();
-//					clog << "The expression\'s value is " << mp[nm] << ", we assign it to " << nm << "." << endl; 
-//				}
-				}
 			}
 			else
 			{
 				cerr << "line " << l << ": We find one compile error, so the compiler end. code:5\n";
-				return -1;
+				return 1;
 			}
 		}
 	}

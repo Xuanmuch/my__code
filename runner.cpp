@@ -28,7 +28,7 @@ signed main(signed argc, char* argv[])
 	if (!ifs.is_open())
 	{
 		cerr << "We can\'t find " << s << ", so the runner end. ";
-		return -1;
+		return 1;
 	}
 	while(s != "allend")
 	{
@@ -72,6 +72,18 @@ signed main(signed argc, char* argv[])
 			mp[s] = x;
 			ifs >> s;
 		}
+		else if (s == "fin")
+		{
+			ifs >> s;
+			freopen(s.data(), "r", stdin);
+			ifs >> s;
+		}
+		else if (s == "fout")
+		{
+			ifs >> s;
+			freopen(s.data(), "w", stdout);
+			ifs >> s;
+		}
 		else if (s == "exp")
 		{
 			string exp, nm;
@@ -93,14 +105,14 @@ signed main(signed argc, char* argv[])
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
@@ -111,14 +123,14 @@ signed main(signed argc, char* argv[])
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
@@ -129,14 +141,14 @@ signed main(signed argc, char* argv[])
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
@@ -147,14 +159,14 @@ signed main(signed argc, char* argv[])
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
@@ -165,45 +177,218 @@ signed main(signed argc, char* argv[])
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
 						st.push(a % b);
+					}
+					else if (s == "**")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(pow(a, b));
+					}
+					else if (s == "==")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a == b);
+					}
+					else if (s == "!=")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a != b);
+					}
+					else if (s == "<")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a < b);
+					}
+					else if (s == ">")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a > b);
+					}
+					else if (s == "<=")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a <= b);
+					}
+					else if (s == ">=")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a >= b);
+					}
+					else if (s == "|")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a | b);
+					}
+					else if (s == "&")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a, b = st.top();
+						st.pop();
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						a = st.top();
+						st.pop();
+						st.push(a & b);
 					}
 					else if (s == "^")
 					{
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						int a, b = st.top();
 						st.pop();
 						if (s.empty())
 						{
 							cerr << "No full values. Code:2\n";
-							return -1;
+							return 1;
 						}
 						a = st.top();
 						st.pop();
-						st.push(pow(a, b));
+						st.push(a ^ b);
 					}
-					else if ('0' <= s[0] && s[0] <= '9')
+					else if (s == "~")
+					{
+						if (s.empty())
+						{
+							cerr << "No full values. Code:2\n";
+							return 1;
+						}
+						int a = st.top();
+						st.pop();
+						st.push(~a);
+					}
+					else if ('0' <= s[0] && s[0] <= '9' || s[0] == '-')
 					{
 						size_t pos;
 						int num = stoll(s, &pos);
 						if (pos != s.size())
 						{
 							cerr << "A number isn't a number: " << s << ". code:3\n";
-							return -1;
+							return 1;
 						}
 						st.push(num);
 					}
@@ -216,7 +401,7 @@ signed main(signed argc, char* argv[])
 						else
 						{
 							cerr << "Not a variable: " << s << ". code:4\n";
-							return -1;
+							return 1;
 						}
 					}
 					s = "";
@@ -229,7 +414,7 @@ signed main(signed argc, char* argv[])
 			if (!st.size())
 			{
 				clog << "No full value. Code:5\n";
-				return -1;
+				return 1;
 			}
 			else
 			{
@@ -239,8 +424,5 @@ signed main(signed argc, char* argv[])
 		}
 	}
 	ifs.close();
-	cout << "\n按任意键继续……";
-	while(!_kbhit()){}
-	getch();
 	return 0;
 }
