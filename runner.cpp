@@ -15,414 +15,475 @@ bool iskey(string k)
 	return mp.count(k);  
 }
 
-signed main(signed argc, char* argv[])
+int GetAns(string exp)
 {
-	if (argc != 2)
+	string s;
+	exp.push_back(',');
+	stack<int> st;
+	for (auto c : exp)
 	{
-		cout << "arg error!!";
-		return 0;
-	}
-	string s(argv[1]);
-	ifstream ifs;
-	ifs.open(s.data());
-	if (!ifs.is_open())
-	{
-		cerr << "We can\'t find " << s << ", so the runner end. ";
-		return 1;
-	}
-	while(s != "allend")
-	{
-		ifs >> s;
-		if (s == "allend")
+		if (c == ',')
 		{
-			break;
+			if (s == "")
+			{
+				continue;
+			}
+			if (s == "+")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a + b);
+			}
+			else if (s == "-")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a - b);
+			}
+			else if (s == "*")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a * b);
+			}
+			else if (s == "/")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a / b);
+			}
+			else if (s == "%")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a % b);
+			}
+			else if (s == "**")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(pow(a, b));
+			}
+			else if (s == "==")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a == b);
+			}
+			else if (s == "!=")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a != b);
+			}
+			else if (s == "<")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a < b);
+			}
+			else if (s == ">")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a > b);
+			}
+			else if (s == "<=")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a <= b);
+			}
+			else if (s == ">=")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a >= b);
+			}
+			else if (s == "|")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a | b);
+			}
+			else if (s == "&")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a & b);
+			}
+			else if (s == "^")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a, b = st.top();
+				st.pop();
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				a = st.top();
+				st.pop();
+				st.push(a ^ b);
+			}
+			else if (s == "~")
+			{
+				if (s.empty())
+				{
+					cerr << "No full value. \n";
+					throw "No full value. \n";
+				}
+				int a = st.top();
+				st.pop();
+				st.push(~a);
+			}
+			else if ('0' <= s[0] && s[0] <= '9' || s[0] == '-')
+			{
+				size_t pos;
+				int num = stoll(s, &pos);
+				if (pos != s.size())
+				{
+					cerr << ("A number isn't a number: " + s + ".\n");
+					throw ("A number isn't a number: " + s + ".\n");
+				}
+				st.push(num);
+			}
+			else
+			{
+				if (iskey(s))
+				{
+					st.push(mp[s]);
+				}
+				else
+				{
+					cerr << ("Not a variable: " + s + ".\n");
+					throw ("Not a variable: " + s + ".\n");
+					return 1;
+				}
+			}
+			s = "";
 		}
-		if (s == "num")
+		else
 		{
-			ifs >> s;
-			mp[s] = 0;
-			ifs >> s;
+			s.push_back(c);
 		}
-		else if (s == "output")
+	}
+	if (!st.size())
+	{
+		cerr << "No full value. \n";
+		throw "No full value. \n";
+	}
+	return st.top();
+}
+
+void WorkOut(vector<string> s) 
+{
+	for (int i = 0; i < s.size(); i++)
+	{
+		if (s[i] == "num")
 		{
-			string type;
-			ifs >> type >> s;
+			i++;
+			mp[s[i]] = 0;
+			i++;
+		}
+		else if (s[i] == "output")
+		{
+			string type = s[++i];
+			i++;
 			if (type == "n")
 			{
-				cout << mp[s];
+				cout << mp[s[i]];
 			}
 			else if (type == "s")
 			{
-				for (auto &c : s)
+				for (auto &c : s[i])
 				{
 					if (c == '_')
 					{
 						c = ' ';
 					}
 				}
-				cout << s;
+				cout << s[i];
 			}
-			ifs >> s;
+			else if (type == "endl")
+			{
+				i--;
+				cout << "\n";
+			}
+			i++;
 		}
-		else if (s == "input")
+		else if (s[i] == "input")
 		{
-			ifs >> s;
+			i++;
 			int x;
 			cin >> x;
-			mp[s] = x;
-			ifs >> s;
+			mp[s[i]] = x;
+			i++;
 		}
-		else if (s == "fin")
+		else if (s[i] == "fin")
 		{
-			ifs >> s;
-			freopen(s.data(), "r", stdin);
-			ifs >> s;
+			i++;
+			freopen(s[i].data(), "r", stdin);
+			i++;
 		}
-		else if (s == "fout")
+		else if (s[i] == "fout")
 		{
-			ifs >> s;
-			freopen(s.data(), "w", stdout);
-			ifs >> s;
+			i++;
+			freopen(s[i].data(), "w", stdout);
+			i++;
 		}
-		else if (s == "exp")
+		else if (s[i] == "if")
 		{
-			string exp, nm;
-			ifs >> nm >> exp;
-			string s;
-			exp.push_back(',');
-			stack<int> st;
-			for (auto c : exp)
+			i++;
+			if (!GetAns(s[i]))
 			{
-				if (c == ',')
+				int ifcnt = 1;
+				while (ifcnt)
 				{
-//					cout << s << " ";
-					if (s == "")
+					i++;
+					if (s[i] == "if")
 					{
-						continue;
+						ifcnt++;
 					}
-					if (s == "+")
+					if (s[i] == "endif")
 					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a + b);
+						ifcnt--;
 					}
-					else if (s == "-")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a - b);
-					}
-					else if (s == "*")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a * b);
-					}
-					else if (s == "/")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a / b);
-					}
-					else if (s == "%")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a % b);
-					}
-					else if (s == "**")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(pow(a, b));
-					}
-					else if (s == "==")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a == b);
-					}
-					else if (s == "!=")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a != b);
-					}
-					else if (s == "<")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a < b);
-					}
-					else if (s == ">")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a > b);
-					}
-					else if (s == "<=")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a <= b);
-					}
-					else if (s == ">=")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a >= b);
-					}
-					else if (s == "|")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a | b);
-					}
-					else if (s == "&")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a & b);
-					}
-					else if (s == "^")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a, b = st.top();
-						st.pop();
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						a = st.top();
-						st.pop();
-						st.push(a ^ b);
-					}
-					else if (s == "~")
-					{
-						if (s.empty())
-						{
-							cerr << "No full values. Code:2\n";
-							return 1;
-						}
-						int a = st.top();
-						st.pop();
-						st.push(~a);
-					}
-					else if ('0' <= s[0] && s[0] <= '9' || s[0] == '-')
-					{
-						size_t pos;
-						int num = stoll(s, &pos);
-						if (pos != s.size())
-						{
-							cerr << "A number isn't a number: " << s << ". code:3\n";
-							return 1;
-						}
-						st.push(num);
-					}
-					else
-					{
-						if (iskey(s))
-						{
-							st.push(mp[s]);
-						}
-						else
-						{
-							cerr << "Not a variable: " << s << ". code:4\n";
-							return 1;
-						}
-					}
-					s = "";
-				}
-				else
-				{
-					s.push_back(c);
 				}
 			}
-			if (!st.size())
+		}
+		else if (s[i] == "exp")
+		{
+			string nm = s[++i], exp = s[++i];
+			mp[nm] = GetAns(exp);
+			i++;
+		}
+		else if (s[i] == "for")
+		{
+			string exp = s[++i];
+			vector <string> infor;
+			int forcnt = 1;
+			while (forcnt)
 			{
-				clog << "No full value. Code:5\n";
-				return 1;
+				i++;
+				if (s[i] == "for")
+				{
+					forcnt++;
+				}
+				if (s[i] == "endfor")
+				{
+					forcnt--;
+				}
+				if (forcnt)
+				{
+					infor.push_back(s[i]);
+				}
 			}
-			else
+			while (GetAns(exp))
 			{
-				mp[nm] = st.top();
+				WorkOut(infor);
 			}
-			ifs >> s;
 		}
 	}
+}
+
+signed main(signed argc, char* argv[])
+{
+	if (argc != 2)
+	{
+		cerr << "arg error!!";
+		throw "arg error!!";
+	}
+	string s(argv[1]);
+	ifstream ifs;
+	ifs.open(s.data());
+	if (!ifs.is_open())
+	{
+		cerr << "We can\'t find " + s + ", so the runner end. ";
+		throw "We can\'t find " + s + ", so the runner end. ";
+	}
+	vector <string> mian;
+	while(s != "allend")
+	{
+		ifs >> s;
+		if (s != "allend")
+		{
+			mian.push_back(s);
+		}
+	}
+	WorkOut(mian);
 	ifs.close();
 	return 0;
 }

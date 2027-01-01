@@ -1,0 +1,18 @@
+num a
+num b
+num p
+num ans
+output s please input a, b, p, and we will calculate the answer of a^b mod p
+output \
+input a
+input b
+input p
+ans = 1
+for (b)
+	if (b,2,%)
+		ans = ans,a,*,p,%
+	endif
+	a = a,a,*,p,%
+	b = b,2,/
+endfor
+output n ans

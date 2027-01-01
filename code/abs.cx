@@ -1,0 +1,13 @@
+num n
+num m
+output s plese input a number
+output \
+input n
+if (n,0,>) start
+	m = n
+endif
+if (n,0,<=) start
+	m = n,-1,*
+endif
+output n m
+~end

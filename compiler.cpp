@@ -7,7 +7,7 @@
 #define int long long
 using namespace std;
 char c[10010];
-int l = 0;
+int l = 0, ifcnt = 0, forcnt = 0;
 map<string, int> mp;
 
 bool cmp(char *a, char *b)
@@ -50,9 +50,9 @@ void trim(int start, int end, char *strIn, char *strOut){
     int i, j ;
     i = start;
     j = end;
-    while(strIn[i] == ' ')
+    while(strIn[i] == ' ' || strIn[i] == 9)
         ++i;
-    while(strIn[j] == ' ')
+    while(strIn[j] == ' ' || strIn[j] == 9)
         --j;
     strncpy(strOut, strIn + i , j - i + 1);
     strOut[j - i + 1] = '\0';
@@ -163,6 +163,10 @@ signed main(signed argc, char* argv[])
 				}
 				cout << "output s " << nm << " end" << endl;
 			}
+			else if (type == '\\')
+			{
+				cout << "output endl end" <<endl;
+			}
 			else
 			{
 				cerr << "line " << l << ": We find one compile error, so the compiler end. code:3\n";
@@ -180,7 +184,47 @@ signed main(signed argc, char* argv[])
 			}
 			else
 			{
-				cerr << "line " << l << ": We find one compile error, so the compiler end. code:4\n";
+				cerr << "line " << l << ": We find one compile error, so the compiler end. code:2\n";
+				return 1;
+			}
+		}
+		else if (cmp(word, "if"))
+		{
+			char exp[10010];
+			trim(strchr(c, '(')-c+1, strrchr(c, ')')-c-1, c, exp);
+			cout << "if " << exp << endl;
+			ifcnt++;
+		}
+		else if (cmp(word, "endif"))
+		{
+			if (ifcnt > 0)
+			{
+				cout << "endif" << endl;
+				ifcnt--;
+			}
+			else
+			{
+				cerr << "line " << l << ": We find one compile error, so the compiler end. code:4.1\n";
+				return 1;
+			}
+		}
+		else if (cmp(word, "for"))
+		{
+			char exp[10010];
+			trim(strchr(c, '(')-c+1, strrchr(c, ')')-c-1, c, exp);
+			cout << "for " << exp << endl;
+			forcnt++;
+		}
+		else if (cmp(word, "endfor"))
+		{
+			if (forcnt > 0)
+			{
+				cout << "endfor" << endl;
+				forcnt--;
+			}
+			else
+			{
+				cerr << "line " << l << ": We find one compile error, so the compiler end. code:5.1\n";
 				return 1;
 			}
 		}
@@ -196,10 +240,20 @@ signed main(signed argc, char* argv[])
 			}
 			else
 			{
-				cerr << "line " << l << ": We find one compile error, so the compiler end. code:5\n";
+				cerr << "line " << l << ": We find one compile error, so the compiler end. code:2\n";
 				return 1;
 			}
 		}
+	}
+	if (ifcnt)
+	{
+		cerr << "line " << l << ": We find one compile error, so the compiler end. code:4.2\n";
+		return 1;
+	}
+	if (forcnt)
+	{
+		cerr << "line " << l << ": We find one compile error, so the compiler end. code:5.2\n";
+		return 1;
 	}
 	cout << "allend" << endl;
 	ifs.close();
